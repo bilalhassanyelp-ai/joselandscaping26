@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Results — Jeff & Roy</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{--bg:#0a0e1a;--card:#121826;--line:#222c44;--jeff:#4fd6ff;--roy:#3dffa2;--tx:#e9f0ff;--mut:#8595bd;}
+  body{background:linear-gradient(300deg,#0a0f1f,#141a3a,#0a1f2e,#0a0f1f);background-size:300% 300%;
+    animation:bg 16s ease infinite;color:var(--tx);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh;padding:20px;}
+  @keyframes bg{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
+  .wrap{max-width:760px;margin:0 auto;}
+  h1{font-size:22px;font-weight:800;text-align:center;margin-bottom:4px;
+    background:linear-gradient(90deg,var(--jeff),var(--roy));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+  .sub{text-align:center;font-size:12px;color:var(--mut);margin-bottom:18px;}
+  .run{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px;}
+  .rhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line);}
+  .rdate{font-size:13px;font-weight:700;}
+  .rtot{font-size:11px;color:var(--mut);}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media(max-width:560px){.cols{grid-template-columns:1fr;}}
+  .col h3{font-size:13px;font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+  .col.jeff h3{color:var(--jeff);} .col.roy h3{color:var(--roy);}
+  .dot{width:8px;height:8px;border-radius:50%;} .jeff .dot{background:var(--jeff);} .roy .dot{background:var(--roy);}
+  .list{background:#0a0f1c;border:1px solid var(--line);border-radius:9px;max-height:340px;overflow-y:auto;}
+  .u{display:block;padding:6px 10px;font-size:11px;color:#a9bde6;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.04);word-break:break-all;}
+  .u:hover{background:rgba(255,255,255,.05);color:#fff;}
+  .u:last-child{border-bottom:none;}
+  .cnt{font-size:10px;color:var(--mut);margin-bottom:6px;}
+  .copy{margin-top:8px;width:100%;padding:7px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--tx);font-size:11px;font-weight:700;cursor:pointer;}
+  .copy:hover{background:rgba(255,255,255,.06);}
+  .loading,.empty{text-align:center;padding:40px;color:var(--mut);}
+  .spin{display:inline-block;width:26px;height:26px;border:3px solid var(--line);border-top-color:var(--jeff);border-radius:50%;animation:s 1s linear infinite;}
+  @keyframes s{to{transform:rotate(360deg);}}
+  .refresh{display:block;margin:0 auto 16px;padding:8px 18px;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--tx);font-size:12px;font-weight:700;cursor:pointer;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🌿 JS Landscaping — Results</h1>
+  <div class="sub">Jeff & Roy · auto-updated</div>
+  <button class="refresh" id="refreshBtn">🔄 Refresh</button>
+  <div id="content"><div class="loading"><div class="spin"></div><p style="margin-top:10px">Loading...</p></div></div>
+</div>
+<script src="viewer.js"></script>
+</body>
+</html>
